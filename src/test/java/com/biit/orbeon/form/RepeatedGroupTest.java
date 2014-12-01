@@ -34,7 +34,7 @@ public class RepeatedGroupTest {
 	@Test(groups = "repeatedGroup", dependsOnMethods = { "readXml" })
 	public void checkRepeatedGroup1() {
 		// Check a group
-		ISubmittedObject child = form.getChildren(SubmittedGroup.class, "Group1");
+		ISubmittedObject child = form.getChild(SubmittedGroup.class, "Group1");
 		Assert.assertNotNull(child);
 		Assert.assertTrue(child instanceof SubmittedGroup);
 		IGroup group = (SubmittedGroup) child;
@@ -55,7 +55,7 @@ public class RepeatedGroupTest {
 	@Test(groups = "repeatedGroup", dependsOnMethods = { "readXml" })
 	public void checkRepeatedGroup2() {
 		// Check a group
-		ISubmittedObject child2 = form.getChildren(SubmittedGroup.class, "Group2");
+		ISubmittedObject child2 = form.getChild(SubmittedGroup.class, "Group2");
 		Assert.assertNotNull(child2);
 		Assert.assertTrue(child2 instanceof SubmittedGroup);
 		IGroup group2 = (SubmittedGroup) child2;

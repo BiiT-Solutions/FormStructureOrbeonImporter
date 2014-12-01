@@ -53,17 +53,17 @@ public class OrbeonImporterTest {
 		Assert.assertEquals(form.getChildren().get(15).getTag(), "Toestemming-2");
 
 		// Check children of one category.
-		ISubmittedObject category = form.getChildren(ICategory.class, "Persoonsgegevens");
+		ISubmittedObject category = form.getChild(ICategory.class, "Persoonsgegevens");
 		Assert.assertNotNull(category);
 		Assert.assertTrue(category instanceof ICategory);
 
 		// Check a group
-		ISubmittedObject group = form.getChildren(SubmittedGroup.class, "Aanvrager");
+		ISubmittedObject group = form.getChild(SubmittedGroup.class, "Aanvrager");
 		Assert.assertNotNull(group);
 		Assert.assertTrue(group instanceof SubmittedGroup);
 
 		// Check a question
-		ISubmittedObject question = form.getChildren(SubmittedQuestion.class, "Achternaam");
+		ISubmittedObject question = form.getChild(SubmittedQuestion.class, "Achternaam");
 		Assert.assertNotNull(question);
 		Assert.assertTrue(question instanceof SubmittedQuestion);
 		Assert.assertEquals(((SubmittedQuestion) question).getAnswer(), "Name");
