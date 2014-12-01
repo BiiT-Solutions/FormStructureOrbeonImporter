@@ -1,0 +1,18 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite thread-count="1" verbose="1" name="WebServiceSuite">
+	<test name="OrbeonImporterTest" enabled="true" preserve-order="true">
+		<groups>
+			<run>
+				<exclude name="getXml" />
+				<include name="orbeonImport" />
+				<include name="searchChildren" />
+				<include name="repeatedGroup" />
+			</run>
+		</groups>
+		<classes>
+			<class name="com.biit.orbeon.form.OrbeonImporterTest" />
+			<class name="com.biit.orbeon.form.RepeatedGroupTest" />
+		</classes>
+	</test>
+</suite>
+

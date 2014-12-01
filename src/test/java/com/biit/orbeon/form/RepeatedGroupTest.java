@@ -1,0 +1,75 @@
+package com.biit.orbeon.form;
+
+import java.io.UnsupportedEncodingException;
+import java.net.MalformedURLException;
+import java.util.List;
+
+import org.dom4j.DocumentException;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import com.biit.form.importer.OrbeonSubmittedFormImporter;
+import com.biit.form.submitted.SubmittedForm;
+import com.biit.form.submitted.SubmittedGroup;
+import com.biit.form.submitted.SubmittedQuestion;
+
+@Test
+public class RepeatedGroupTest {
+	// http://localhost:8080/orbeon/fr/service/persistence/crud/WebForms/RepeatedGroups_v1/data/6a4b145073de79bc04b0ecb1cda59e0ec1e97ee9/data.xml
+	private final static String APP = "WebForms";
+	private final static String FORM = "RepeatedGroups_v1";
+
+	private String xmlText = "<form xmlns:xxi=\"http://orbeon.org/oxf/xml/xinclude\" xmlns:xh=\"http://www.w3.org/1999/xhtml\" xmlns:xi=\"http://www.w3.org/2001/XInclude\" xmlns:ev=\"http://www.w3.org/2001/xml-events\" xmlns:saxon=\"http://saxon.sf.net/\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xxf=\"http://orbeon.org/oxf/xml/xforms\" xmlns:xbl=\"http://www.w3.org/ns/xbl\" xmlns:fb=\"http://orbeon.org/oxf/xml/form-builder\" xmlns:sql=\"http://orbeon.org/oxf/xml/sql\" xmlns:p=\"http://www.orbeon.com/oxf/pipeline\" xmlns:fr=\"http://orbeon.org/oxf/xml/form-runner\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xf=\"http://www.w3.org/2002/xforms\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:exf=\"http://www.exforms.org/exf/1-0\"><liferay_email_address/><Category1><Group1><Group1-iterator><Question>Answer1</Question><Question2/></Group1-iterator><Group1-iterator><Question/><Question2>input1</Question2></Group1-iterator></Group1><Group2><Group2-iterator><Question-2>input2</Question-2><Question2-2/></Group2-iterator><Group2-iterator><Question-2/><Question2-2>input3</Question2-2></Group2-iterator></Group2></Category1></form>";
+	private ISubmittedForm form;
+
+	@Test(groups = "orbeonImport")
+	public void readXml() throws MalformedURLException, DocumentException, UnsupportedEncodingException {
+		OrbeonSubmittedFormImporter orbeonImporter = new OrbeonSubmittedFormImporter();
+		form = new SubmittedForm(APP, FORM);
+		orbeonImporter.readXml(xmlText, form);
+		Assert.assertNotNull(form);
+		Assert.assertFalse(form.getChildren().isEmpty());
+	}
+
+	@Test(groups = "repeatedGroup", dependsOnMethods = { "readXml" })
+	public void checkRepeatedGroup1() {
+		// Check a group
+		ISubmittedObject child = form.getChildren(SubmittedGroup.class, "Group1");
+		Assert.assertNotNull(child);
+		Assert.assertTrue(child instanceof SubmittedGroup);
+		IGroup group = (SubmittedGroup) child;
+		Assert.assertTrue(group.isRepeatable());
+
+		List<ISubmittedObject> firstIterationAnswers = group.getIteration(0);
+		Assert.assertEquals(firstIterationAnswers.size(), 2);
+		Assert.assertTrue(firstIterationAnswers.get(0) instanceof SubmittedQuestion);
+		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(0)).getAnswer(), "Answer1");
+		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(1)).getAnswer(), "");
+
+		List<ISubmittedObject> secondIterationAnswers = group.getIteration(1);
+		Assert.assertTrue(secondIterationAnswers.get(0) instanceof SubmittedQuestion);
+		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(0)).getAnswer(), "");
+		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(1)).getAnswer(), "input1");
+	}
+
+	@Test(groups = "repeatedGroup", dependsOnMethods = { "readXml" })
+	public void checkRepeatedGroup2() {
+		// Check a group
+		ISubmittedObject child2 = form.getChildren(SubmittedGroup.class, "Group2");
+		Assert.assertNotNull(child2);
+		Assert.assertTrue(child2 instanceof SubmittedGroup);
+		IGroup group2 = (SubmittedGroup) child2;
+		Assert.assertTrue(group2.isRepeatable());
+
+		List<ISubmittedObject> firstIterationAnswers = group2.getIteration(0);
+		Assert.assertEquals(firstIterationAnswers.size(), 2);
+		Assert.assertTrue(firstIterationAnswers.get(0) instanceof SubmittedQuestion);
+		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(0)).getAnswer(), "input2");
+		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(1)).getAnswer(), "");
+
+		List<ISubmittedObject> secondIterationAnswers = group2.getIteration(1);
+		Assert.assertTrue(secondIterationAnswers.get(0) instanceof SubmittedQuestion);
+		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(0)).getAnswer(), "");
+		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(1)).getAnswer(), "input3");
+	}
+}
