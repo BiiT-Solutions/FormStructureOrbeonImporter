@@ -23,6 +23,12 @@ public class SubmittedForm extends SubmittedObject implements ISubmittedForm {
 		return getName();
 	}
 
+	@Override
+	public void setTag(String tag) {
+		super.setTag(tag);
+		name = tag;
+	}
+
 	public String getName() {
 		return name;
 	}
