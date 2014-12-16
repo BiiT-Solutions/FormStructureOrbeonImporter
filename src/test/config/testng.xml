@@ -7,11 +7,13 @@
 				<include name="orbeonImport" />
 				<include name="searchChildren" />
 				<include name="repeatedGroup" />
+				<include name="translateElement" />
 			</run>
 		</groups>
 		<classes>
 			<class name="com.biit.orbeon.form.OrbeonImporterTest" />
 			<class name="com.biit.orbeon.form.RepeatedGroupTest" />
+			<class name="com.biit.form.importer.OrbeonElementTranslatorTest" />
 		</classes>
 	</test>
 </suite>
