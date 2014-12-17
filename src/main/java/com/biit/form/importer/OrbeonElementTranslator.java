@@ -12,6 +12,7 @@ import java.util.Map;
 import org.dom4j.Document;
 import org.dom4j.DocumentException;
 import org.dom4j.Node;
+import org.dom4j.XPathException;
 import org.dom4j.io.SAXReader;
 
 import com.biit.form.importer.exceptions.ElementNameWithoutTranslation;
@@ -31,6 +32,13 @@ public class OrbeonElementTranslator {
 			String orbeonFormName) throws MalformedURLException, DocumentException, ElementNameWithoutTranslation {
 		formTagsToName = new HashMap<>();
 		getXml(protocol, server, port, orbeonApplication, orbeonFormName);
+		translateXml();
+	}
+
+	public OrbeonElementTranslator(String orbeonApplication, String orbeonFormName) throws MalformedURLException,
+			DocumentException, ElementNameWithoutTranslation {
+		formTagsToName = new HashMap<>();
+		getXml(orbeonApplication, orbeonFormName);
 		translateXml();
 	}
 
@@ -174,17 +182,21 @@ public class OrbeonElementTranslator {
 			ElementNameWithoutTranslation {
 		formTagsToName = new HashMap<String, String>();
 		if (xmlText != null && xmlText.length() > 0) {
-			SAXReader xmlReader = new SAXReader();
-			byte[] xmlBytes = xmlText.getBytes(encoding); // Charset.forName("UTF-8")
-			ByteArrayInputStream arrayInputStream = new ByteArrayInputStream(xmlBytes);
-			final Document xmlResponse = xmlReader.read(arrayInputStream);
-			// final Document xmlResponse = xmlReader.read(new ByteArrayInputStream(xmlText.getBytes()));
-			final Node formElement = xmlResponse.getRootElement();
-			// Form structure resource has de the "fr-form-resources".
-			Node resourcesSection = formElement.selectSingleNode("//xf:instance[@id='fr-form-resources']");
-			// Get the language.
-			Node language = resourcesSection.selectSingleNode("//resources/resource[@xml:lang='en']");
-			formTagsToName.putAll(readNode(language));
+			try {
+				SAXReader xmlReader = new SAXReader();
+				byte[] xmlBytes = xmlText.getBytes(encoding); // Charset.forName("UTF-8")
+				ByteArrayInputStream arrayInputStream = new ByteArrayInputStream(xmlBytes);
+				final Document xmlResponse = xmlReader.read(arrayInputStream);
+				// final Document xmlResponse = xmlReader.read(new ByteArrayInputStream(xmlText.getBytes()));
+				final Node formElement = xmlResponse.getRootElement();
+				// Form structure resource has de the "fr-form-resources".
+				Node resourcesSection = formElement.selectSingleNode("//xf:instance[@id='fr-form-resources']");
+				// Get the language.
+				Node language = resourcesSection.selectSingleNode("//resources/resource[@xml:lang='en']");
+				formTagsToName.putAll(readNode(language));
+			} catch (XPathException xpe) {
+				throw new ElementNameWithoutTranslation("XML is invalid or not found!");
+			}
 		}
 		return formTagsToName;
 	}
