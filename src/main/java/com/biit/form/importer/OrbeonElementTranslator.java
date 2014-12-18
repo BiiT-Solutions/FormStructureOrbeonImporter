@@ -5,6 +5,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -279,21 +280,31 @@ public class OrbeonElementTranslator {
 		throw new ElementNameWithoutTranslation("Element translations not initialized. Call 'readXml()' method first.");
 	}
 
-	public void setLabels(ISubmittedObject root) throws ElementNameWithoutTranslation {
+	/**
+	 * Sets the text of form elements.
+	 * 
+	 * @param root
+	 *            starting form element. This element and all this children will be translated to text.
+	 * @return a list of elements that have failed in the translation.
+	 * @throws ElementNameWithoutTranslation
+	 */
+	public List<ISubmittedObject> setLabels(ISubmittedObject root) throws ElementNameWithoutTranslation {
+		List<ISubmittedObject> elementsWithError = new ArrayList<>();
 		if (!formTagsToName.isEmpty()) {
 			for (ISubmittedObject element : root.getChildren()) {
 				String text = formTagsToName.get(element.getPathName());
 				if (text != null) {
 					element.setText(text);
 				} else {
-					throw new ElementNameWithoutTranslation("Element '" + element.getTag() + "' has no translation.");
+					elementsWithError.add(element);
 				}
-				setLabels(element);
+				elementsWithError.addAll(setLabels(element));
 			}
 		} else {
 			throw new ElementNameWithoutTranslation(
 					"Element translations not initialized. Call 'readXml()' method first.");
 		}
+		return elementsWithError;
 	}
 
 	public Map<String, String> getFormTagsToName() {
