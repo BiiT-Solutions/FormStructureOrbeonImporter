@@ -1,15 +1,15 @@
 package com.biit.form.importer;
 
-import com.biit.form.submitted.SubmittedCategory;
-import com.biit.form.submitted.SubmittedForm;
-import com.biit.form.submitted.SubmittedGroup;
-import com.biit.form.submitted.SubmittedQuestion;
+import com.biit.form.submitted.ISubmiitedGroup;
+import com.biit.form.submitted.ISubmittedCategory;
+import com.biit.form.submitted.ISubmittedForm;
+import com.biit.form.submitted.ISubmittedObject;
+import com.biit.form.submitted.ISubmittedQuestion;
+import com.biit.form.submitted.implementation.SubmittedCategory;
+import com.biit.form.submitted.implementation.SubmittedForm;
+import com.biit.form.submitted.implementation.SubmittedGroup;
+import com.biit.form.submitted.implementation.SubmittedQuestion;
 import com.biit.orbeon.OrbeonImporter;
-import com.biit.orbeon.form.ICategory;
-import com.biit.orbeon.form.IGroup;
-import com.biit.orbeon.form.IQuestion;
-import com.biit.orbeon.form.ISubmittedForm;
-import com.biit.orbeon.form.ISubmittedObject;
 
 public class OrbeonSubmittedFormImporter extends OrbeonImporter {
 
@@ -19,22 +19,22 @@ public class OrbeonSubmittedFormImporter extends OrbeonImporter {
 	}
 
 	@Override
-	public IQuestion createQuestion(ISubmittedObject parent, String tag) {
-		IQuestion question = new SubmittedQuestion(tag);
+	public ISubmittedQuestion createQuestion(ISubmittedObject parent, String tag) {
+		ISubmittedQuestion question = new SubmittedQuestion(tag);
 		question.setParent(parent);
 		return question;
 	}
 
 	@Override
-	public ICategory createCategory(ISubmittedObject parent, String tag) {
-		ICategory category = new SubmittedCategory(tag);
+	public ISubmittedCategory createCategory(ISubmittedObject parent, String tag) {
+		ISubmittedCategory category = new SubmittedCategory(tag);
 		category.setParent(parent);
 		return category;
 	}
 
 	@Override
-	public IGroup createGroup(ISubmittedObject parent, String tag) {
-		IGroup group = new SubmittedGroup(tag);
+	public ISubmiitedGroup createGroup(ISubmittedObject parent, String tag) {
+		ISubmiitedGroup group = new SubmittedGroup(tag);
 		group.setParent(parent);
 		return group;
 	}

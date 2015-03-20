@@ -9,9 +9,12 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.biit.form.importer.OrbeonSubmittedFormImporter;
-import com.biit.form.submitted.SubmittedForm;
-import com.biit.form.submitted.SubmittedGroup;
-import com.biit.form.submitted.SubmittedQuestion;
+import com.biit.form.submitted.ISubmiitedGroup;
+import com.biit.form.submitted.ISubmittedForm;
+import com.biit.form.submitted.ISubmittedObject;
+import com.biit.form.submitted.implementation.SubmittedForm;
+import com.biit.form.submitted.implementation.SubmittedGroup;
+import com.biit.form.submitted.implementation.SubmittedQuestion;
 
 @Test
 public class RepeatedGroupTest {
@@ -37,7 +40,7 @@ public class RepeatedGroupTest {
 		ISubmittedObject child = form.getChild(SubmittedGroup.class, "Group1");
 		Assert.assertNotNull(child);
 		Assert.assertTrue(child instanceof SubmittedGroup);
-		IGroup group = (SubmittedGroup) child;
+		ISubmiitedGroup group = (SubmittedGroup) child;
 		Assert.assertTrue(group.isRepeatable());
 
 		List<ISubmittedObject> firstIterationAnswers = group.getIteration(0);
@@ -58,7 +61,7 @@ public class RepeatedGroupTest {
 		ISubmittedObject child2 = form.getChild(SubmittedGroup.class, "Group2");
 		Assert.assertNotNull(child2);
 		Assert.assertTrue(child2 instanceof SubmittedGroup);
-		IGroup group2 = (SubmittedGroup) child2;
+		ISubmiitedGroup group2 = (SubmittedGroup) child2;
 		Assert.assertTrue(group2.isRepeatable());
 
 		List<ISubmittedObject> firstIterationAnswers = group2.getIteration(0);

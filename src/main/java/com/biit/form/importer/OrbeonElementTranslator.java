@@ -17,9 +17,9 @@ import org.dom4j.XPathException;
 import org.dom4j.io.SAXReader;
 
 import com.biit.form.importer.exceptions.ElementNameWithoutTranslation;
+import com.biit.form.submitted.ISubmittedForm;
+import com.biit.form.submitted.ISubmittedObject;
 import com.biit.orbeon.configuration.OrbeonConfigurationReader;
-import com.biit.orbeon.form.ISubmittedForm;
-import com.biit.orbeon.form.ISubmittedObject;
 
 public class OrbeonElementTranslator {
 	private Map<String, String> formTagsToName;

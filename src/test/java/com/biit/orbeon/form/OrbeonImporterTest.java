@@ -8,9 +8,12 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.biit.form.importer.OrbeonSubmittedFormImporter;
-import com.biit.form.submitted.SubmittedForm;
-import com.biit.form.submitted.SubmittedGroup;
-import com.biit.form.submitted.SubmittedQuestion;
+import com.biit.form.submitted.ISubmittedCategory;
+import com.biit.form.submitted.ISubmittedForm;
+import com.biit.form.submitted.ISubmittedObject;
+import com.biit.form.submitted.implementation.SubmittedForm;
+import com.biit.form.submitted.implementation.SubmittedGroup;
+import com.biit.form.submitted.implementation.SubmittedQuestion;
 import com.biit.orbeon.OrbeonImporter;
 
 /**
@@ -53,9 +56,9 @@ public class OrbeonImporterTest {
 		Assert.assertEquals(form.getChildren().get(15).getTag(), "Toestemming-2");
 
 		// Check children of one category.
-		ISubmittedObject category = form.getChild(ICategory.class, "Persoonsgegevens");
+		ISubmittedObject category = form.getChild(ISubmittedCategory.class, "Persoonsgegevens");
 		Assert.assertNotNull(category);
-		Assert.assertTrue(category instanceof ICategory);
+		Assert.assertTrue(category instanceof ISubmittedCategory);
 
 		// Check a group
 		ISubmittedObject group = form.getChild(SubmittedGroup.class, "Aanvrager");

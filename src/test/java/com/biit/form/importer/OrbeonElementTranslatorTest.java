@@ -9,7 +9,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.biit.form.importer.exceptions.ElementNameWithoutTranslation;
-import com.biit.form.submitted.SubmittedForm;
+import com.biit.form.submitted.implementation.SubmittedForm;
 import com.biit.orbeon.OrbeonImporter;
 
 /**
