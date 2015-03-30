@@ -43,6 +43,12 @@ public class OrbeonElementTranslator {
 		translateXml();
 	}
 
+	public OrbeonElementTranslator(String formXml) throws MalformedURLException, DocumentException,
+			ElementNameWithoutTranslation {
+		this.formXml = formXml;
+		translateXml();
+	}
+
 	/**
 	 * Read the form answers of a orbeon form.
 	 * 

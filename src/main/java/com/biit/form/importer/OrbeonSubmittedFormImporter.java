@@ -1,8 +1,8 @@
 package com.biit.form.importer;
 
-import com.biit.form.submitted.ISubmiitedGroup;
 import com.biit.form.submitted.ISubmittedCategory;
 import com.biit.form.submitted.ISubmittedForm;
+import com.biit.form.submitted.ISubmittedGroup;
 import com.biit.form.submitted.ISubmittedObject;
 import com.biit.form.submitted.ISubmittedQuestion;
 import com.biit.form.submitted.implementation.SubmittedCategory;
@@ -33,8 +33,8 @@ public class OrbeonSubmittedFormImporter extends OrbeonImporter {
 	}
 
 	@Override
-	public ISubmiitedGroup createGroup(ISubmittedObject parent, String tag) {
-		ISubmiitedGroup group = new SubmittedGroup(tag);
+	public ISubmittedGroup createGroup(ISubmittedObject parent, String tag) {
+		ISubmittedGroup group = new SubmittedGroup(tag);
 		group.setParent(parent);
 		return group;
 	}
