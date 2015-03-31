@@ -4,10 +4,10 @@
 		<groups>
 			<run>
 				<exclude name="getXml" />
-				<include name="orbeonImport" />
-				<include name="searchChildren" />
-				<include name="repeatedGroup" />
-				<include name="translateElement" />
+				<exclude name="orbeonImport" />
+				<exclude name="searchChildren" />
+				<exclude name="repeatedGroup" />
+				<exclude name="translateElement" />
 			</run>
 		</groups>
 		<classes>
