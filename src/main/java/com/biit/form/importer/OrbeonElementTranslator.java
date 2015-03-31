@@ -136,9 +136,8 @@ public class OrbeonElementTranslator {
 
 		final Document xmlResponse = xmlReader.read(new URL(xmlURL));
 		if (xmlResponse != null) {
-			String xml = xmlResponse.asXML();
-			formXml = xml;
-			return xml;
+			formXml = xmlResponse.asXML();
+			return formXml;
 		}
 		return null;
 	}
