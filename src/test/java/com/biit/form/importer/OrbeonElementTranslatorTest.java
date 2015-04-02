@@ -20,7 +20,8 @@ public class OrbeonElementTranslatorTest {
 	// http://localhost:8080/orbeon/fr/service/persistence/crud/WebForms/Preview_De_Haagse_Passage_v5_ABCD/form/form.xhtml
 	// http://localhost:8080/orbeon/fr/service/persistence/crud/WebForms/Preview_De_Haagse_Passage_v5_ABCD/data/4e5419027e8bef85c100ebf6c326a98b7da90467/data.xml
 	private final static String APP = "WebForms";
-	private final static String FORM = "Preview_De_Haagse_Passage_v5_ABCD";
+	private final static String FORM_NAME = "Preview_De_Haagse_Passage_v5_ABCD";
+	private final static String FORM_VERSION = "5";
 	private final static String DOCUMENT_ID = "4e5419027e8bef85c100ebf6c326a98b7da90467";
 
 	private final static String SERVER = "localhost";
@@ -33,7 +34,7 @@ public class OrbeonElementTranslatorTest {
 	@Test(groups = "getXml")
 	public void getXml() throws MalformedURLException, DocumentException {
 		elementTranslator = new OrbeonElementTranslator();
-		xmlText = elementTranslator.getXml(PROTOCOL, SERVER, PORT, APP, FORM);
+		xmlText = elementTranslator.getXml(PROTOCOL, SERVER, PORT, APP, FORM_NAME);
 		Assert.assertNotNull(xmlText);
 	}
 
@@ -49,11 +50,11 @@ public class OrbeonElementTranslatorTest {
 	public void updateForm() throws MalformedURLException, DocumentException, UnsupportedEncodingException,
 			ElementNameWithoutTranslation {
 
-		xmlText = OrbeonImporter.getXml(PROTOCOL, SERVER, PORT, APP, FORM, DOCUMENT_ID);
+		xmlText = OrbeonImporter.getXml(PROTOCOL, SERVER, PORT, APP, FORM_NAME, DOCUMENT_ID);
 		Assert.assertNotNull(xmlText);
 
 		OrbeonSubmittedFormImporter orbeonImporter = new OrbeonSubmittedFormImporter();
-		SubmittedForm form = new SubmittedForm(APP, FORM);
+		SubmittedForm form = new SubmittedForm(APP, FORM_NAME, FORM_VERSION);
 		orbeonImporter.readXml(xmlText, form);
 		Assert.assertNotNull(form);
 		Assert.assertFalse(form.getChildren().isEmpty());

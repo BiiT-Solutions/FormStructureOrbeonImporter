@@ -14,8 +14,8 @@ import com.biit.orbeon.OrbeonImporter;
 public class OrbeonSubmittedFormImporter extends OrbeonImporter {
 
 	@Override
-	public ISubmittedForm createForm(String formName, String applicationName) {
-		return new SubmittedForm(formName, applicationName);
+	public ISubmittedForm createForm(String applicationName, String formName, String formVersion) {
+		return new SubmittedForm(applicationName, formName, formVersion);
 	}
 
 	@Override
