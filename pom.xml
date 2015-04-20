@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.biit</groupId>
 	<artifactId>form-structure-orbeon</artifactId>
-	<version>0.1.4-SNAPSHOT</version>
+	<version>0.2.0-SNAPSHOT</version>
 	<packaging>jar</packaging>
 	<name>Form Structure Orbeon Importer</name>
 	<description>Import Submitted Answers from a Orbeon form generated following the Form Structure</description>
@@ -39,8 +39,8 @@
 		<maven-scm-provider-gitexe.version>1.9.2</maven-scm-provider-gitexe.version>
 		<project.scm.id>git</project.scm.id>
 		<!-- BiiT dependencies -->
-		<form-structure.version>0.2.20-SNAPSHOT</form-structure.version>
-		<orbeon-form-reader.version>0.4.6-SNAPSHOT</orbeon-form-reader.version>
+		<form-structure.version>[0.2,0.3)</form-structure.version>
+		<orbeon-form-reader.version>[0.5,0.6)</orbeon-form-reader.version>
 	</properties>
 
 	<dependencies>
