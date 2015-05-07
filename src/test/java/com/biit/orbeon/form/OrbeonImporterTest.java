@@ -24,7 +24,6 @@ public class OrbeonImporterTest {
 	// http://localhost:8080/orbeon/fr/service/persistence/crud/WebForms/Preview_De_Haagse_Passage_ABCD/data/a63cec564b2b2d50fd330c9f2412566811598927/data.xml
 	private final static String APP = "WebForms";
 	private final static String FORM_NAME = "Preview_De_Haagse_Passage_ABCD";
-	private final static String FORM_VERSION = "1";
 	private final static String DOCUMENT_ID = "a63cec564b2b2d50fd330c9f2412566811598927";
 
 	private final static String SERVER = "localhost";
@@ -43,7 +42,7 @@ public class OrbeonImporterTest {
 	@Test(groups = "orbeonImport", dependsOnMethods = { "getXml" })
 	public void readXml() throws MalformedURLException, DocumentException, UnsupportedEncodingException {
 		OrbeonSubmittedFormImporter orbeonImporter = new OrbeonSubmittedFormImporter();
-		form = new SubmittedForm(APP, FORM_NAME, FORM_VERSION);
+		form = new SubmittedForm(APP, FORM_NAME);
 		orbeonImporter.readXml(xmlText, form);
 		Assert.assertNotNull(form);
 		Assert.assertFalse(form.getChildren().isEmpty());

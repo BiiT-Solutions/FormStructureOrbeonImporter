@@ -21,7 +21,6 @@ public class OrbeonElementTranslatorTest {
 	// http://localhost:8080/orbeon/fr/service/persistence/crud/WebForms/Preview_De_Haagse_Passage_v5_ABCD/data/4e5419027e8bef85c100ebf6c326a98b7da90467/data.xml
 	private final static String APP = "WebForms";
 	private final static String FORM_NAME = "Preview_De_Haagse_Passage_v5_ABCD";
-	private final static String FORM_VERSION = "5";
 	private final static String DOCUMENT_ID = "4e5419027e8bef85c100ebf6c326a98b7da90467";
 
 	private final static String SERVER = "localhost";
@@ -54,7 +53,7 @@ public class OrbeonElementTranslatorTest {
 		Assert.assertNotNull(xmlText);
 
 		OrbeonSubmittedFormImporter orbeonImporter = new OrbeonSubmittedFormImporter();
-		SubmittedForm form = new SubmittedForm(APP, FORM_NAME, FORM_VERSION);
+		SubmittedForm form = new SubmittedForm(APP, FORM_NAME);
 		orbeonImporter.readXml(xmlText, form);
 		Assert.assertNotNull(form);
 		Assert.assertFalse(form.getChildren().isEmpty());
