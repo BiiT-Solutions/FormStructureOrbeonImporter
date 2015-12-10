@@ -46,13 +46,13 @@ public class RepeatedGroupTest {
 		List<ISubmittedObject> firstIterationAnswers = group.getIteration(0);
 		Assert.assertEquals(firstIterationAnswers.size(), 2);
 		Assert.assertTrue(firstIterationAnswers.get(0) instanceof SubmittedQuestion);
-		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(0)).getAnswer(), "Answer1");
-		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(1)).getAnswer(), "");
+		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(0)).getAnswers().iterator().next(), "Answer1");
+		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(1)).getAnswers().iterator().next(), "");
 
 		List<ISubmittedObject> secondIterationAnswers = group.getIteration(1);
 		Assert.assertTrue(secondIterationAnswers.get(0) instanceof SubmittedQuestion);
-		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(0)).getAnswer(), "");
-		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(1)).getAnswer(), "input1");
+		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(0)).getAnswers().iterator().next(), "");
+		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(1)).getAnswers().iterator().next(), "input1");
 	}
 
 	@Test(groups = "repeatedGroup", dependsOnMethods = { "readXml" })
@@ -67,12 +67,12 @@ public class RepeatedGroupTest {
 		List<ISubmittedObject> firstIterationAnswers = group2.getIteration(0);
 		Assert.assertEquals(firstIterationAnswers.size(), 2);
 		Assert.assertTrue(firstIterationAnswers.get(0) instanceof SubmittedQuestion);
-		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(0)).getAnswer(), "input2");
-		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(1)).getAnswer(), "");
+		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(0)).getAnswers().iterator().next(), "input2");
+		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(1)).getAnswers().iterator().next(), "");
 
 		List<ISubmittedObject> secondIterationAnswers = group2.getIteration(1);
 		Assert.assertTrue(secondIterationAnswers.get(0) instanceof SubmittedQuestion);
-		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(0)).getAnswer(), "");
-		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(1)).getAnswer(), "input3");
+		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(0)).getAnswers().iterator().next(), "");
+		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(1)).getAnswers().iterator().next(), "input3");
 	}
 }
