@@ -40,7 +40,7 @@ public class OrbeonElementTranslatorTest {
 	@Test(groups = "translateElement", dependsOnMethods = { "getXml" })
 	public void readXml() throws MalformedURLException, DocumentException, UnsupportedEncodingException,
 			ElementNameWithoutTranslation {
-		Map<String, String> elementNames = elementTranslator.translateXml();
+		Map<String, String> elementNames = elementTranslator.translateXml("en");
 		Assert.assertEquals(elementNames.get("Persoonsgegevens/Namens/Namens/Hulp/Toekomst/Datum"),
 				"Wat is de einddatum van de bestaande voorziening?");
 	}

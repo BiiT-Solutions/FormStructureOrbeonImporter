@@ -30,23 +30,23 @@ public class OrbeonElementTranslator {
 	}
 
 	public OrbeonElementTranslator(String protocol, String server, int port, String orbeonApplication,
-			String orbeonFormName) throws MalformedURLException, DocumentException, ElementNameWithoutTranslation {
+			String orbeonFormName, String orbeonLanguage) throws MalformedURLException, DocumentException, ElementNameWithoutTranslation {
 		formTagsToName = new HashMap<>();
 		getXml(protocol, server, port, orbeonApplication, orbeonFormName);
-		translateXml();
+		translateXml(orbeonLanguage);
 	}
 
-	public OrbeonElementTranslator(String orbeonApplication, String orbeonFormName) throws MalformedURLException,
-			DocumentException, ElementNameWithoutTranslation {
+	public OrbeonElementTranslator(String orbeonApplication, String orbeonFormName, String orbeonLanguage)
+			throws MalformedURLException, DocumentException, ElementNameWithoutTranslation {
 		formTagsToName = new HashMap<>();
 		getXml(orbeonApplication, orbeonFormName);
-		translateXml();
+		translateXml(orbeonLanguage);
 	}
 
-	public OrbeonElementTranslator(String formXml) throws MalformedURLException, DocumentException,
-			ElementNameWithoutTranslation {
+	public OrbeonElementTranslator(String formXml, String orbeonLanguage)
+			throws MalformedURLException, DocumentException, ElementNameWithoutTranslation {
 		this.formXml = formXml;
-		translateXml();
+		translateXml(orbeonLanguage);
 	}
 
 	/**
@@ -63,8 +63,8 @@ public class OrbeonElementTranslator {
 	 * @throws DocumentException
 	 * @throws ElementNameWithoutTranslation
 	 */
-	public Map<String, String> readFormElementsTranslation(ISubmittedForm form) throws MalformedURLException,
-			DocumentException, ElementNameWithoutTranslation {
+	public Map<String, String> readFormElementsTranslation(ISubmittedForm form)
+			throws MalformedURLException, DocumentException, ElementNameWithoutTranslation {
 		return translateXml(getXml(form.getApplicationName(), form.getName()));
 	}
 
@@ -86,8 +86,8 @@ public class OrbeonElementTranslator {
 	 * @throws DocumentException
 	 * @throws ElementNameWithoutTranslation
 	 */
-	public Map<String, String> readFormElementsTranslation(String protocol, String server, int port, ISubmittedForm form)
-			throws MalformedURLException, DocumentException, ElementNameWithoutTranslation {
+	public Map<String, String> readFormElementsTranslation(String protocol, String server, int port,
+			ISubmittedForm form) throws MalformedURLException, DocumentException, ElementNameWithoutTranslation {
 		return translateXml(getXml(protocol, server, port, form.getApplicationName(), form.getName()));
 	}
 
@@ -104,11 +104,11 @@ public class OrbeonElementTranslator {
 	 * @throws MalformedURLException
 	 * @throws DocumentException
 	 */
-	public String getXml(String orbeonApplication, String orbeonFormName) throws MalformedURLException,
-			DocumentException {
-		return getXml(OrbeonConfigurationReader.getInstance().getOrbeonProtocol(), OrbeonConfigurationReader
-				.getInstance().getOrbeonServer(), OrbeonConfigurationReader.getInstance().getOrbeonPort(),
-				orbeonApplication, orbeonFormName);
+	public String getXml(String orbeonApplication, String orbeonFormName)
+			throws MalformedURLException, DocumentException {
+		return getXml(OrbeonConfigurationReader.getInstance().getOrbeonProtocol(),
+				OrbeonConfigurationReader.getInstance().getOrbeonServer(),
+				OrbeonConfigurationReader.getInstance().getOrbeonPort(), orbeonApplication, orbeonFormName);
 	}
 
 	/**
@@ -143,15 +143,17 @@ public class OrbeonElementTranslator {
 	}
 
 	/**
-	 * Create a relationship between element tags and its names of previously xml read.
+	 * Create a relationship between element tags and its names of previously
+	 * xml read.
 	 * 
+	 * @param language orbeon language
 	 * @return
 	 * @throws DocumentException
 	 * @throws ElementNameWithoutTranslation
 	 */
-	public Map<String, String> translateXml() throws DocumentException, ElementNameWithoutTranslation {
+	public Map<String, String> translateXml(String orbeonLanguage) throws DocumentException, ElementNameWithoutTranslation {
 		if (formXml != null) {
-			return translateXml(formXml, StandardCharsets.UTF_8);
+			return translateXml(formXml, StandardCharsets.UTF_8, orbeonLanguage);
 		}
 		throw new ElementNameWithoutTranslation("Element translations not initialized. Call 'readXml()' method first.");
 	}
@@ -167,8 +169,8 @@ public class OrbeonElementTranslator {
 	 * @throws DocumentException
 	 * @throws ElementNameWithoutTranslation
 	 */
-	public Map<String, String> translateXml(String xmlText) throws DocumentException, ElementNameWithoutTranslation {
-		return translateXml(xmlText, StandardCharsets.UTF_8);
+	public Map<String, String> translateXml(String xmlText, String orbeonLanguage) throws DocumentException, ElementNameWithoutTranslation {
+		return translateXml(xmlText, StandardCharsets.UTF_8, orbeonLanguage);
 	}
 
 	/**
@@ -184,8 +186,8 @@ public class OrbeonElementTranslator {
 	 * @throws DocumentException
 	 * @throws ElementNameWithoutTranslation
 	 */
-	public Map<String, String> translateXml(String xmlText, Charset encoding) throws DocumentException,
-			ElementNameWithoutTranslation {
+	public Map<String, String> translateXml(String xmlText, Charset encoding, String orbeonLanguage)
+			throws DocumentException, ElementNameWithoutTranslation {
 		formTagsToName = new HashMap<String, String>();
 		if (xmlText != null && xmlText.length() > 0) {
 			try {
@@ -193,12 +195,13 @@ public class OrbeonElementTranslator {
 				byte[] xmlBytes = xmlText.getBytes(encoding); // Charset.forName("UTF-8")
 				ByteArrayInputStream arrayInputStream = new ByteArrayInputStream(xmlBytes);
 				final Document xmlResponse = xmlReader.read(arrayInputStream);
-				// final Document xmlResponse = xmlReader.read(new ByteArrayInputStream(xmlText.getBytes()));
+				// final Document xmlResponse = xmlReader.read(new
+				// ByteArrayInputStream(xmlText.getBytes()));
 				final Node formElement = xmlResponse.getRootElement();
 				// Form structure resource has de the "fr-form-resources".
 				Node resourcesSection = formElement.selectSingleNode("//xf:instance[@id='fr-form-resources']");
 				// Get the language.
-				Node language = resourcesSection.selectSingleNode("//resources/resource[@xml:lang='en']");
+				Node language = resourcesSection.selectSingleNode("//resources/resource[@xml:lang='" + orbeonLanguage + "']");
 				formTagsToName.putAll(readNode(language));
 			} catch (XPathException xpe) {
 				throw new ElementNameWithoutTranslation("XML is invalid or not found!");
@@ -208,7 +211,10 @@ public class OrbeonElementTranslator {
 	}
 
 	@SuppressWarnings("unchecked")
-	private HashMap<String, String> readNode(Node root) {
+	private Map<String, String> readNode(Node root) {
+		if (root == null) {
+			return new HashMap<>();
+		}
 		HashMap<String, String> tagsToName = new HashMap<String, String>();
 		List<Node> nodes = root.selectNodes("child::node()");
 		for (Node node : nodes) {
@@ -273,8 +279,8 @@ public class OrbeonElementTranslator {
 	 * @throws MalformedURLException
 	 * @throws ElementNameWithoutTranslation
 	 */
-	public Map<String, String> readXml(ISubmittedForm form) throws DocumentException, MalformedURLException,
-			ElementNameWithoutTranslation {
+	public Map<String, String> readXml(ISubmittedForm form)
+			throws DocumentException, MalformedURLException, ElementNameWithoutTranslation {
 		return translateXml(getXml(form.getApplicationName(), form.getName()));
 	}
 
@@ -289,7 +295,8 @@ public class OrbeonElementTranslator {
 	 * Sets the text of form elements.
 	 * 
 	 * @param root
-	 *            starting form element. This element and all this children will be translated to text.
+	 *            starting form element. This element and all this children will
+	 *            be translated to text.
 	 * @return a list of elements that have failed in the translation.
 	 * @throws ElementNameWithoutTranslation
 	 */
