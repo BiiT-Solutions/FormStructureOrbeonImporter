@@ -30,7 +30,8 @@ public class OrbeonElementTranslator {
 	}
 
 	public OrbeonElementTranslator(String protocol, String server, int port, String orbeonApplication,
-			String orbeonFormName, String orbeonLanguage) throws MalformedURLException, DocumentException, ElementNameWithoutTranslation {
+			String orbeonFormName, String orbeonLanguage)
+					throws MalformedURLException, DocumentException, ElementNameWithoutTranslation {
 		formTagsToName = new HashMap<>();
 		getXml(protocol, server, port, orbeonApplication, orbeonFormName);
 		translateXml(orbeonLanguage);
@@ -146,12 +147,14 @@ public class OrbeonElementTranslator {
 	 * Create a relationship between element tags and its names of previously
 	 * xml read.
 	 * 
-	 * @param language orbeon language
+	 * @param language
+	 *            orbeon language
 	 * @return
 	 * @throws DocumentException
 	 * @throws ElementNameWithoutTranslation
 	 */
-	public Map<String, String> translateXml(String orbeonLanguage) throws DocumentException, ElementNameWithoutTranslation {
+	public Map<String, String> translateXml(String orbeonLanguage)
+			throws DocumentException, ElementNameWithoutTranslation {
 		if (formXml != null) {
 			return translateXml(formXml, StandardCharsets.UTF_8, orbeonLanguage);
 		}
@@ -169,7 +172,8 @@ public class OrbeonElementTranslator {
 	 * @throws DocumentException
 	 * @throws ElementNameWithoutTranslation
 	 */
-	public Map<String, String> translateXml(String xmlText, String orbeonLanguage) throws DocumentException, ElementNameWithoutTranslation {
+	public Map<String, String> translateXml(String xmlText, String orbeonLanguage)
+			throws DocumentException, ElementNameWithoutTranslation {
 		return translateXml(xmlText, StandardCharsets.UTF_8, orbeonLanguage);
 	}
 
@@ -201,7 +205,8 @@ public class OrbeonElementTranslator {
 				// Form structure resource has de the "fr-form-resources".
 				Node resourcesSection = formElement.selectSingleNode("//xf:instance[@id='fr-form-resources']");
 				// Get the language.
-				Node language = resourcesSection.selectSingleNode("//resources/resource[@xml:lang='" + orbeonLanguage + "']");
+				Node language = resourcesSection
+						.selectSingleNode("//resources/resource[@xml:lang='" + orbeonLanguage + "']");
 				formTagsToName.putAll(readNode(language));
 			} catch (XPathException xpe) {
 				throw new ElementNameWithoutTranslation("XML is invalid or not found!");
@@ -301,6 +306,9 @@ public class OrbeonElementTranslator {
 	 * @throws ElementNameWithoutTranslation
 	 */
 	public List<ISubmittedObject> setLabels(ISubmittedObject root) throws ElementNameWithoutTranslation {
+		if (root == null) {
+			return new ArrayList<>();
+		}
 		List<ISubmittedObject> elementsWithError = new ArrayList<>();
 		if (!formTagsToName.isEmpty()) {
 			for (ISubmittedObject element : root.getChildren()) {
