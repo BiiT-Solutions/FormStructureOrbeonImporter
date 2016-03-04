@@ -69,7 +69,7 @@ public class OrbeonImporterTest {
 		ISubmittedObject question = form.getChild(SubmittedQuestion.class, "Achternaam");
 		Assert.assertNotNull(question);
 		Assert.assertTrue(question instanceof SubmittedQuestion);
-		Assert.assertEquals(((SubmittedQuestion) question).getAnswer(), "Name");
+		Assert.assertEquals(((SubmittedQuestion) question).getAnswers().iterator().next(), "Name");
 	}
 
 }
