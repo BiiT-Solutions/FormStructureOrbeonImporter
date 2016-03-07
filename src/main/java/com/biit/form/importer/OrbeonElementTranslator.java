@@ -15,7 +15,6 @@ import org.dom4j.DocumentException;
 import org.dom4j.Node;
 import org.dom4j.XPathException;
 import org.dom4j.io.SAXReader;
-import org.xml.sax.SAXParseException;
 
 import com.biit.form.importer.exceptions.ElementNameWithoutTranslation;
 import com.biit.form.submitted.ISubmittedForm;
@@ -189,12 +188,17 @@ public class OrbeonElementTranslator {
 		formTagsToName = new HashMap<String, String>();
 		if (xmlText != null && xmlText.length() > 0) {
 			try {
-				SAXReader xmlReader = new SAXReader();
+				// Remove BOM if necessary.
+				if (xmlText.indexOf("<") > 0) {
+					xmlText = xmlText.substring(xmlText.indexOf("<"));
+					BiitCommonLogger.info(this.getClass(), xmlText);
+				}
+
 				byte[] xmlBytes = xmlText.getBytes(encoding); // Charset.forName("UTF-8")
 				ByteArrayInputStream arrayInputStream = new ByteArrayInputStream(xmlBytes);
+
+				SAXReader xmlReader = new SAXReader();
 				final Document xmlResponse = xmlReader.read(arrayInputStream);
-				// final Document xmlResponse = xmlReader.read(new
-				// ByteArrayInputStream(xmlText.getBytes()));
 				final Node formElement = xmlResponse.getRootElement();
 				// Form structure resource has de the "fr-form-resources".
 				Node resourcesSection = formElement.selectSingleNode("//xf:instance[@id='fr-form-resources']");
