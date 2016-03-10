@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.biit</groupId>
 	<artifactId>form-structure-orbeon</artifactId>
-	<version>0.3.11-SNAPSHOT</version>
+	<version>0.3.13-SNAPSHOT</version>
 	<packaging>jar</packaging>
 	<name>Form Structure Orbeon Importer</name>
 	<description>Import Submitted Answers from a Orbeon form generated following the Form Structure</description>
