@@ -45,6 +45,7 @@ public class OrbeonElementTranslator {
 	}
 
 	public OrbeonElementTranslator(String formXml, String orbeonLanguage) throws MalformedURLException, DocumentException, ElementNameWithoutTranslation {
+		formTagsToName = new HashMap<>();
 		this.formXml = formXml;
 		translateXml(orbeonLanguage);
 	}
@@ -153,7 +154,7 @@ public class OrbeonElementTranslator {
 		if (formXml != null) {
 			return translateXml(formXml, StandardCharsets.UTF_8, orbeonLanguage);
 		}
-		throw new ElementNameWithoutTranslation("Element translations not initialized. Call 'readXml()' method first.");
+		throw new ElementNameWithoutTranslation("Element xml data not initialized. Call 'getXml()' method first.");
 	}
 
 	/**
@@ -191,7 +192,6 @@ public class OrbeonElementTranslator {
 				// Remove BOM if necessary.
 				if (xmlText.indexOf("<") > 0) {
 					xmlText = xmlText.substring(xmlText.indexOf("<"));
-					BiitCommonLogger.info(this.getClass(), xmlText);
 				}
 
 				byte[] xmlBytes = xmlText.getBytes(encoding); // Charset.forName("UTF-8")
@@ -292,7 +292,7 @@ public class OrbeonElementTranslator {
 		if (!formTagsToName.isEmpty()) {
 			return formTagsToName.get(elementTag);
 		}
-		throw new ElementNameWithoutTranslation("Element translations not initialized. Call 'readXml()' method first.");
+		throw new ElementNameWithoutTranslation("Element translations not initialized. Call 'translateXml()' method first.");
 	}
 
 	/**
@@ -320,7 +320,7 @@ public class OrbeonElementTranslator {
 				elementsWithError.addAll(setLabels(element));
 			}
 		} else {
-			throw new ElementNameWithoutTranslation("Element translations not initialized. Call 'readXml()' method first.");
+			throw new ElementNameWithoutTranslation("Element translations not initialized. Call 'translateXml()' method first.");
 		}
 		return elementsWithError;
 	}
