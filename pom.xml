@@ -40,7 +40,7 @@
 		<maven-scm-provider-gitexe.version>1.9.2</maven-scm-provider-gitexe.version>
 		<project.scm.id>git</project.scm.id>
 		<!-- BiiT dependencies -->
-		<form-structure.version>[0.4,0.5)</form-structure.version>
+		<form-structure.version>[1.0,1.1)</form-structure.version>
 		<orbeon-form-reader.version>[0.7,0.8)</orbeon-form-reader.version>
 	</properties>
 
