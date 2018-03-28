@@ -58,12 +58,10 @@
 			<version>${org.testng.version}</version>
 			<scope>test</scope>
 		</dependency>
-		<!-- Testing Form Structure -->
 		<dependency>
 			<groupId>com.biit</groupId>
 			<artifactId>form-structure</artifactId>
 			<version>${form-structure.version}</version>
-			<scope>test</scope>
 		</dependency>
 	</dependencies>
 	<build>
