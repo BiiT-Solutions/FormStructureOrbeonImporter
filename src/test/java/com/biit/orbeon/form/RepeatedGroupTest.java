@@ -4,6 +4,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 import java.util.List;
 
+import com.biit.form.submitted.implementation.SubmittedObject;
 import org.dom4j.DocumentException;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -43,13 +44,13 @@ public class RepeatedGroupTest {
 		ISubmittedGroup group = (SubmittedGroup) child;
 		Assert.assertTrue(group.isRepeatable());
 
-		List<ISubmittedObject> firstIterationAnswers = group.getIteration(0);
+		List<SubmittedObject> firstIterationAnswers = group.getIteration(0);
 		Assert.assertEquals(firstIterationAnswers.size(), 2);
 		Assert.assertTrue(firstIterationAnswers.get(0) instanceof SubmittedQuestion);
 		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(0)).getAnswers().iterator().next(), "Answer1");
 		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(1)).getAnswers().iterator().next(), "");
 
-		List<ISubmittedObject> secondIterationAnswers = group.getIteration(1);
+		List<SubmittedObject> secondIterationAnswers = group.getIteration(1);
 		Assert.assertTrue(secondIterationAnswers.get(0) instanceof SubmittedQuestion);
 		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(0)).getAnswers().iterator().next(), "");
 		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(1)).getAnswers().iterator().next(), "input1");
@@ -58,19 +59,17 @@ public class RepeatedGroupTest {
 	@Test(groups = "repeatedGroup", dependsOnMethods = { "readXml" })
 	public void checkRepeatedGroup2() {
 		// Check a group
-		ISubmittedObject child2 = form.getChild(SubmittedGroup.class, "Group2");
+		SubmittedGroup child2 = form.getChild(SubmittedGroup.class, "Group2");
 		Assert.assertNotNull(child2);
-		Assert.assertTrue(child2 instanceof SubmittedGroup);
-		ISubmittedGroup group2 = (SubmittedGroup) child2;
-		Assert.assertTrue(group2.isRepeatable());
+		Assert.assertTrue(((ISubmittedGroup) child2).isRepeatable());
 
-		List<ISubmittedObject> firstIterationAnswers = group2.getIteration(0);
+		List<SubmittedObject> firstIterationAnswers = ((ISubmittedGroup) child2).getIteration(0);
 		Assert.assertEquals(firstIterationAnswers.size(), 2);
 		Assert.assertTrue(firstIterationAnswers.get(0) instanceof SubmittedQuestion);
 		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(0)).getAnswers().iterator().next(), "input2");
 		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(1)).getAnswers().iterator().next(), "");
 
-		List<ISubmittedObject> secondIterationAnswers = group2.getIteration(1);
+		List<SubmittedObject> secondIterationAnswers = ((ISubmittedGroup) child2).getIteration(1);
 		Assert.assertTrue(secondIterationAnswers.get(0) instanceof SubmittedQuestion);
 		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(0)).getAnswers().iterator().next(), "");
 		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(1)).getAnswers().iterator().next(), "input3");
