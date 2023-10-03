@@ -30,8 +30,8 @@
     </distributionManagement>
 
     <scm>
-        <connection>scm:git:git.biit-solutions.com:BiiT/FormStructureOrbeonImporter.git</connection>
-        <developerConnection>scm:git:git.biit-solutions.com:BiiT/FormStructureOrbeonImporter.git</developerConnection>
+        <connection>scm:git:git.biit-solutions.com:Java/FormStructureOrbeonImporter.git</connection>
+        <developerConnection>scm:git:git.biit-solutions.com:Java/FormStructureOrbeonImporter.git</developerConnection>
         <tag>form-structure-orbeon</tag>
     </scm>
 
