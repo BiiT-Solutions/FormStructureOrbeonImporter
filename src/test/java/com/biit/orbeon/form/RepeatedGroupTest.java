@@ -1,9 +1,31 @@
 package com.biit.orbeon.form;
 
+/*-
+ * #%L
+ * Form Structure Orbeon Importer
+ * %%
+ * Copyright (C) 2022 - 2025 BiiT Sourcing Solutions S.L.
+ * %%
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * #L%
+ */
+
 import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 import java.util.List;
 
+import com.biit.form.submitted.implementation.SubmittedObject;
 import org.dom4j.DocumentException;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -43,13 +65,13 @@ public class RepeatedGroupTest {
 		ISubmittedGroup group = (SubmittedGroup) child;
 		Assert.assertTrue(group.isRepeatable());
 
-		List<ISubmittedObject> firstIterationAnswers = group.getIteration(0);
+		List<SubmittedObject> firstIterationAnswers = group.getIteration(0);
 		Assert.assertEquals(firstIterationAnswers.size(), 2);
 		Assert.assertTrue(firstIterationAnswers.get(0) instanceof SubmittedQuestion);
 		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(0)).getAnswers().iterator().next(), "Answer1");
 		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(1)).getAnswers().iterator().next(), "");
 
-		List<ISubmittedObject> secondIterationAnswers = group.getIteration(1);
+		List<SubmittedObject> secondIterationAnswers = group.getIteration(1);
 		Assert.assertTrue(secondIterationAnswers.get(0) instanceof SubmittedQuestion);
 		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(0)).getAnswers().iterator().next(), "");
 		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(1)).getAnswers().iterator().next(), "input1");
@@ -58,19 +80,17 @@ public class RepeatedGroupTest {
 	@Test(groups = "repeatedGroup", dependsOnMethods = { "readXml" })
 	public void checkRepeatedGroup2() {
 		// Check a group
-		ISubmittedObject child2 = form.getChild(SubmittedGroup.class, "Group2");
+		SubmittedGroup child2 = form.getChild(SubmittedGroup.class, "Group2");
 		Assert.assertNotNull(child2);
-		Assert.assertTrue(child2 instanceof SubmittedGroup);
-		ISubmittedGroup group2 = (SubmittedGroup) child2;
-		Assert.assertTrue(group2.isRepeatable());
+		Assert.assertTrue(((ISubmittedGroup) child2).isRepeatable());
 
-		List<ISubmittedObject> firstIterationAnswers = group2.getIteration(0);
+		List<SubmittedObject> firstIterationAnswers = ((ISubmittedGroup) child2).getIteration(0);
 		Assert.assertEquals(firstIterationAnswers.size(), 2);
 		Assert.assertTrue(firstIterationAnswers.get(0) instanceof SubmittedQuestion);
 		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(0)).getAnswers().iterator().next(), "input2");
 		Assert.assertEquals(((SubmittedQuestion) firstIterationAnswers.get(1)).getAnswers().iterator().next(), "");
 
-		List<ISubmittedObject> secondIterationAnswers = group2.getIteration(1);
+		List<SubmittedObject> secondIterationAnswers = ((ISubmittedGroup) child2).getIteration(1);
 		Assert.assertTrue(secondIterationAnswers.get(0) instanceof SubmittedQuestion);
 		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(0)).getAnswers().iterator().next(), "");
 		Assert.assertEquals(((SubmittedQuestion) secondIterationAnswers.get(1)).getAnswers().iterator().next(), "input3");
