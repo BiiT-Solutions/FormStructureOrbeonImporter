@@ -46,7 +46,7 @@
         <connection>scm:git:ssh://git@github.com/BiiT-Solutions/FormStructureOrbeonImporter.git</connection>
         <developerConnection>scm:git:ssh://git@github.com/BiiT-Solutions/FormStructureOrbeonImporter.git</developerConnection>
         <url>https://github.com/BiiT-Solutions/FormStructureOrbeonImporter.git</url>
-        <tag>form-structure-orbeon</tag>
+        <tag>form-structure-orbeon-1.0.67</tag>
     </scm>
 
     <dependencies>
