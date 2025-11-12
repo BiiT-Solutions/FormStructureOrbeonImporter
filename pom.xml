@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.biit-solutions</groupId>
     <artifactId>form-structure-orbeon</artifactId>
-    <version>1.0.68</version>
+    <version>1.0.69-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>Form Structure Orbeon Importer</name>
     <description>Import Submitted Answers from an Orbeon form generated following the Form Structure</description>
@@ -46,7 +46,7 @@
         <connection>scm:git:ssh://git@github.com/BiiT-Solutions/FormStructureOrbeonImporter.git</connection>
         <developerConnection>scm:git:ssh://git@github.com/BiiT-Solutions/FormStructureOrbeonImporter.git</developerConnection>
         <url>https://github.com/BiiT-Solutions/FormStructureOrbeonImporter.git</url>
-        <tag>form-structure-orbeon-1.0.68</tag>
+        <tag>form-structure-orbeon-1.0.67</tag>
     </scm>
 
     <dependencies>
